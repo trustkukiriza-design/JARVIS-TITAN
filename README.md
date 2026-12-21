@@ -14,7 +14,7 @@ A lightweight, offline-first personal assistant hub designed around Windows 10, 
 - Basic system information
 - Optional Windows speech recognition and text-to-speech through the built-in .NET System.Speech assembly
 - Local browser dashboard with a floating orb, served only on 127.0.0.1
-- Offline operation for local commands and data
+- Optional adapter for an independently installed OpenJarvis CLI
 - Automated unit tests
 
 ## Hardware-conscious design
@@ -62,7 +62,8 @@ If the `py` launcher is unavailable, replace `py -3` with the path to your insta
 | `task delete <id>` | Delete a task |
 | `calc <expression>` | Calculate safe arithmetic |
 | `open <app-or-path>` | Open an allowed app or local path |
-| `search <query>` | Search the web in your browser |
+| `search <query>` | Search the web in the default browser |
+| `ai <prompt>` | Delegate to the optional OpenJarvis CLI |
 | `system` | Show basic system details |
 | `dashboard` | Start the local web hub |
 | `voice` | Start optional Windows voice mode |
@@ -82,7 +83,7 @@ Run `python main.py dashboard`, then open the local address printed in the termi
 
 ## OpenJarvis relationship
 
-This project takes inspiration from the local-first agent architecture and energy-conscious design goals of [OpenJarvis](https://github.com/open-jarvis/OpenJarvis), an Apache-2.0 project from Stanford's Scaling Intelligence Lab. OpenJarvis's current full stack has requirements (including supported 64-bit Python versions, Rust/native components, and additional services) that do not fit this machine's 32-bit Python / 2 GB RAM target. TITAN therefore keeps a small independent standard-library core and provides an optional CLI bridge rather than bundling incompatible upstream components. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+This project takes inspiration from the local-first agent architecture and energy-conscious design goals of [OpenJarvis](https://github.com/open-jarvis/OpenJarvis), an Apache-2.0 project from Stanford's Scaling Intelligence Lab. TITAN includes an optional adapter that can delegate prompts to an independently installed OpenJarvis CLI. OpenJarvis's current full stack has requirements (including supported 64-bit Python versions, Rust/native components, and additional services) that do not fit this machine's 32-bit Python / 2 GB RAM target. TITAN therefore keeps a small independent standard-library core. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and [docs/openjarvis.md](docs/openjarvis.md).
 
 ## Development
 
@@ -96,4 +97,4 @@ No dependency installation is required.
 
 ## Current scope
 
-This is a functional lightweight foundation, not a finished autonomous AI with unrestricted computer control. A connected LLM, full desktop overlay, advanced speech-to-text, and deeper OpenJarvis runtime integration are optional future modules and are not claimed as implemented.
+This is a functional lightweight foundation, not a finished autonomous AI with unrestricted computer control. A connected LLM when the upstream adapter is available, a full system-wide desktop overlay, advanced speech-to-text, and deeper OpenJarvis runtime integration remain future work and are not claimed as implemented.

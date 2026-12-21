@@ -1,9 +1,8 @@
 """Command-driven assistant core."""
-import shlex
-from datetime import datetime
 from .calculator import calculate
 from .storage import Storage
 from . import tools
+from . import openjarvis_bridge
 
 
 class Assistant:
@@ -67,6 +66,12 @@ class Assistant:
                 return tools.open_target(raw[5:])
             except Exception as exc:
                 return "Could not open that item: " + str(exc)
+        if lower.startswith("ai "):
+            answer = openjarvis_bridge.ask(raw[3:].strip())
+            if answer is None:
+                return ("OpenJarvis CLI is not installed. TITAN's local commands "
+                        "still work; see docs/openjarvis.md for the optional bridge.")
+            return answer
         if lower == "dashboard":
             return "Run 'python main.py dashboard' in another terminal."
         if lower == "voice":
@@ -99,6 +104,7 @@ class Assistant:
             "  calc <expression>     Safe arithmetic\n"
             "  open <app-or-path>    Open an allowed app or path\n"
             "  search <query>        Search in your browser\n"
+            "  ai <prompt>           Use optional OpenJarvis engine\n"
             "  dashboard / voice    Start optional modes\n"
             "  exit                  Quit"
         )
