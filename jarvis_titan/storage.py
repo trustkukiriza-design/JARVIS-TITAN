@@ -1,5 +1,6 @@
 """SQLite storage for notes and tasks."""
 import sqlite3
+from contextlib import contextmanager
 from datetime import datetime
 from .config import DATA_DIR, DB_PATH
 
@@ -10,8 +11,14 @@ class Storage:
         self.path = str(path)
         self._init_db()
 
+    @contextmanager
     def _connect(self):
-        return sqlite3.connect(self.path)
+        db = sqlite3.connect(self.path)
+        try:
+            with db:
+                yield db
+        finally:
+            db.close()
 
     def _init_db(self):
         with self._connect() as db:
